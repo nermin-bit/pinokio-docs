@@ -1,0 +1,218 @@
+---
+title: Example SDK Tailwind
+description: Learn how to set up and use the Example SDK
+---
+
+import {
+  Card,
+  CardGrid,
+  Badge,
+  Steps,
+  FileTree,
+  Tabs,
+  TabItem,
+} from '@astrojs/starlight/components';
+
+Build modern applications faster with the **Example SDK**.
+This guide walks you through installation, usage, and core features.
+
+---
+
+## Status
+
+<Badge text="Stable" variant="success" />
+<Badge text="v1.2.3" />
+<Badge text="Node 18+" />
+
+---
+
+## Getting started
+
+<Steps>
+
+1. **Install dependencies**
+
+   ```bash
+   npm install @example/sdk
+   ```
+
+2. **Initialize your project**
+
+   ```bash
+   npx example init
+   ```
+
+3. **Start the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+</Steps>
+
+---
+
+## Core features
+
+<CardGrid>
+  <Card title="API Client" icon="globe">
+    Built-in client for interacting with the Example API.
+  </Card>
+  <Card title="Authentication" icon="lock">
+    Secure authentication using API keys and OAuth.
+  </Card>
+  <Card title="Caching" icon="database">
+    Automatic caching layer for improved performance.
+  </Card>
+  <Card title="Type Safety" icon="approve-check-circle">
+    Full TypeScript support with generated types.
+  </Card>
+</CardGrid>
+
+---
+
+## Why choose this SDK
+
+{/* Custom Tailwind stat cards */}
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+  <div class="bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 rounded-xl p-5 text-center">
+    <p class="text-3xl font-bold text-indigo-600 dark:text-indigo-400">10ms</p>
+    <p class="text-sm text-indigo-700 dark:text-indigo-300 mt-1">Average response time</p>
+  </div>
+  <div class="bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-xl p-5 text-center">
+    <p class="text-3xl font-bold text-emerald-600 dark:text-emerald-400">99.9%</p>
+    <p class="text-sm text-emerald-700 dark:text-emerald-300 mt-1">Uptime SLA</p>
+  </div>
+  <div class="bg-violet-50 dark:bg-violet-950 border border-violet-200 dark:border-violet-800 rounded-xl p-5 text-center">
+    <p class="text-3xl font-bold text-violet-600 dark:text-violet-400">50+</p>
+    <p class="text-sm text-violet-700 dark:text-violet-300 mt-1">Supported languages</p>
+  </div>
+</div>
+
+---
+
+## Usage examples
+
+<Tabs>
+  <TabItem label="JavaScript">
+    ```js
+    import { createClient } from "@example/sdk";
+
+    const client = createClient({
+      apiKey: process.env.EXAMPLE_API_KEY,
+    });
+
+    const users = await client.users.list();
+    console.log(users);
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```python
+    from example_sdk import Client
+
+    client = Client(api_key="your-api-key")
+
+    users = client.users.list()
+    print(users)
+    ```
+  </TabItem>
+  <TabItem label="cURL">
+    ```bash
+    curl https://api.example.com/users \
+      -H "Authorization: Bearer YOUR_API_KEY"
+    ```
+  </TabItem>
+</Tabs>
+
+---
+
+## Important notes
+
+{/* Custom Tailwind callouts */}
+<div class="flex gap-3 items-start bg-blue-50 dark:bg-blue-950 border-l-4 border-blue-500 rounded-r-lg p-4 my-3">
+  <span class="text-blue-500 text-lg leading-none mt-0.5">ℹ</span>
+  <div>
+    <p class="font-semibold text-blue-800 dark:text-blue-200 text-sm mb-0.5">Note</p>
+    <p class="text-blue-700 dark:text-blue-300 text-sm m-0">Create an API key in your dashboard before making requests.</p>
+  </div>
+</div>
+
+<div class="flex gap-3 items-start bg-green-50 dark:bg-green-950 border-l-4 border-green-500 rounded-r-lg p-4 my-3">
+  <span class="text-green-500 text-lg leading-none mt-0.5">✓</span>
+  <div>
+    <p class="font-semibold text-green-800 dark:text-green-200 text-sm mb-0.5">Tip</p>
+    <p class="text-green-700 dark:text-green-300 text-sm m-0">Store secrets in a <code>.env</code> file and never commit them to version control.</p>
+  </div>
+</div>
+
+<div class="flex gap-3 items-start bg-amber-50 dark:bg-amber-950 border-l-4 border-amber-500 rounded-r-lg p-4 my-3">
+  <span class="text-amber-500 text-lg leading-none mt-0.5">⚠</span>
+  <div>
+    <p class="font-semibold text-amber-800 dark:text-amber-200 text-sm mb-0.5">Caution</p>
+    <p class="text-amber-700 dark:text-amber-300 text-sm m-0">Rate limits apply to all API requests — 100 requests/min by default.</p>
+  </div>
+</div>
+
+<div class="flex gap-3 items-start bg-red-50 dark:bg-red-950 border-l-4 border-red-500 rounded-r-lg p-4 my-3">
+  <span class="text-red-500 text-lg leading-none mt-0.5">✕</span>
+  <div>
+    <p class="font-semibold text-red-800 dark:text-red-200 text-sm mb-0.5">Danger</p>
+    <p class="text-red-700 dark:text-red-300 text-sm m-0">Never expose your API key in client-side code.</p>
+  </div>
+</div>
+
+---
+
+## Project structure
+
+<FileTree>
+- src/
+  - lib/
+    - client.ts
+  - routes/
+    - users.ts
+- .env
+- package.json
+</FileTree>
+
+---
+
+## Plan comparison
+
+{/* Custom Tailwind pricing cards */}
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+  <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+    <p class="text-lg font-semibold text-slate-800 dark:text-slate-100">Free plan</p>
+    <p class="text-3xl font-bold text-slate-900 dark:text-white mt-1 mb-4">$0 <span class="text-sm font-normal text-slate-500">/month</span></p>
+    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+      <li class="flex items-center gap-2"><span class="text-green-500">✓</span> API access</li>
+      <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 100 requests/min</li>
+      <li class="flex items-center gap-2"><span class="text-slate-300 dark:text-slate-600">✕</span> Caching</li>
+      <li class="flex items-center gap-2"><span class="text-slate-300 dark:text-slate-600">✕</span> Priority support</li>
+    </ul>
+  </div>
+  <div class="border-2 border-indigo-500 rounded-xl p-6 relative">
+    <span class="absolute -top-3 left-4 bg-indigo-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Most popular</span>
+    <p class="text-lg font-semibold text-slate-800 dark:text-slate-100">Pro plan</p>
+    <p class="text-3xl font-bold text-slate-900 dark:text-white mt-1 mb-4">$49 <span class="text-sm font-normal text-slate-500">/month</span></p>
+    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+      <li class="flex items-center gap-2"><span class="text-green-500">✓</span> API access</li>
+      <li class="flex items-center gap-2"><span class="text-green-500">✓</span> 1000 requests/min</li>
+      <li class="flex items-center gap-2"><span class="text-green-500">✓</span> Caching</li>
+      <li class="flex items-center gap-2"><span class="text-green-500">✓</span> Priority support</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+## Summary
+
+In this guide you learned how to:
+
+- Install and configure the SDK
+- Authenticate requests
+- Use the API client
+- Structure your project
+
+You're now ready to start building with the **Example SDK**.

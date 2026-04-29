@@ -1,0 +1,9 @@
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --font-sans: 'Times New Roman', Times, serif;
+  --color-accent-500: var(--color-indigo-500);
+}
